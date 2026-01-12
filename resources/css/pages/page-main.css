@@ -1,0 +1,136 @@
+.main-page {
+    width: 100%;
+    min-height: 100%;
+}
+.main-page__content {
+}
+.main-page__welcome {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+}
+.main-page__welcome h1 {
+    font-size: 96px;
+    font-weight: bold;
+    margin: 0px;
+    color: var(--main-color);
+}
+.main-page__welcome p {
+    color: #fff;
+    font-size: 36px;
+}
+.main-page-background {
+    position: absolute;
+    z-index: -1;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    left: 0px;
+    background-position: center;
+    background-size: auto;
+
+    animation: scaleBackground 20s linear infinite;
+}
+@keyframes scaleBackground {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+.main-page__welcome-info {
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-items: flex-start;
+    border-radius: 16px;
+    min-height: 460px;
+    padding-right: 10%;
+}
+
+.main-page__header {
+    position: fixed;
+    top: 0px;
+    right: 0px;
+    left: 0px;
+    z-index: 2;
+    padding: 20px;
+}
+.main-page__block {
+    padding-top: 100px;
+}
+.main-page__line {
+    height: 6px;
+    border-radius: 6px;
+    background-color: rgba(221, 221, 221, 0.5);
+}
+
+.list-games {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    padding: 50px 0px 100px 0px;
+}
+.list-games__item {
+    width: 100%;
+    max-width: 256px;
+    background-color: var(--main-color);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.main-page__block h2 {
+    margin: 0px;
+    font-size: 32px;
+    font-weight: bold;
+    padding-bottom: 26px;
+}
+.main-page__block p {
+    font-size: 20px;
+    margin: 0px;
+}
+
+.main-page__list {
+    font-size: 24px;
+    padding-left: 20px;
+}
+.main-page__list li {
+    list-style: circle;
+    margin-bottom: 10px;
+}
+
+.main-page__footer {
+    padding: 40px 0px 60px 0px;
+}
+
+@media (max-width: 991px) {
+    .main-page__welcome h1 {
+        font-size: 32px;
+    }
+    .main-page__welcome p { font-size: 24px; }
+    .main-page__welcome-info { gap :12px; min-height: unset; }
+    .main-page__block h2 { font-size: 24px; }
+    .main-page__list, .main-page__block p { font-size: 18px; }
+
+}
+
+
+
+.main-page__content_empty {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.main-page__content_empty .main-page-background {
+    position: fixed;
+}

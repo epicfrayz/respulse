@@ -1,0 +1,24 @@
+services:
+  nginx:
+    volumes:
+      - ./docker/nginx/prod:/etc/nginx/conf.d
+      - ./:/var/www/laravel:cached
+      - ./docker/certbot/conf:/etc/letsencrypt  # Единый путь с certbot
+      - ./docker/certbot/www:/var/www/certbot   # Webroot для проверок
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - NGINX_ENV=production
+      - REVERB_HOST=reverb 
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - ./docker/certbot/conf:/etc/letsencrypt
+      - ./docker/certbot/www:/var/www/certbot
+    depends_on:
+      - nginx
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    networks:
+      - laravel_network
+    restart: unless-stopped

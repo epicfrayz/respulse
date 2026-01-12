@@ -1,0 +1,8 @@
+services:
+  nginx:
+    volumes:
+      - ./docker/nginx/dev:/etc/nginx/conf.d
+    ports:
+      - "8080:80"
+    environment:
+      - NGINX_ENV=development

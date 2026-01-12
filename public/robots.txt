@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+Disallow: /storage/
+Disallow: /.env
+Disallow: /.env.development
+Disallow: /.env.production
+Disallow: /.env.example
+Disallow: /config/
+Disallow: /vendor/
+
+Disallow: /login
+Disallow: /register
+Disallow: /dashboard
+Disallow: /admin
+
+
+Sitemap: https://respawnpulse.ru/sitemap.xml

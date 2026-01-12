@@ -1,0 +1,92 @@
+services:
+  nginx:
+    build:
+      context: ./
+      dockerfile: ./docker/nginx/Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - ./docker/nginx/common:/etc/nginx/conf.d/common
+      - ./:/var/www/laravel:cached
+    depends_on:
+        - php
+        - reverb
+    networks:
+      - laravel_network
+    environment:
+      - REVERB_HOST=reverb 
+  php:
+    build:
+      dockerfile: ./docker/php-fpm/Dockerfile
+    volumes:
+      - ./:/var/www/laravel:cached
+    networks:
+      - laravel_network
+    healthcheck:
+      test: ["CMD-SHELL", "fcgi_php -v || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+  supervisor:
+    build:
+      dockerfile: ./docker/supervisor/Dockerfile
+    container_name: supervisor
+    volumes:
+        - ./:/var/www/laravel:cached
+    networks:
+      - laravel_network
+    depends_on:
+      - php
+      - mysql
+  cron:
+    build:
+        dockerfile: ./docker/cron/Dockerfile
+    container_name: cron
+    volumes:
+        - ./:/var/www/laravel:cached
+    networks:
+      - laravel_network
+    depends_on:
+      - php
+      - mysql
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3316:3306"
+    environment:
+      MYSQL_DATABASE: laravel_db
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: password
+    volumes:
+      - mysql:/var/lib/mysql
+    networks:
+      - laravel_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
+  reverb:
+    build:
+      dockerfile: ./docker/reverb/Dockerfile
+    container_name: laravel_reverb
+    restart: unless-stopped
+    working_dir: /var/www/laravel
+    command: php artisan reverb:start --debug
+    volumes:
+        - ./:/var/www/laravel:cached
+    ports:
+      - "8081:8081"
+    networks:
+      - laravel_network
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+networks:
+  laravel_network:
+    driver: bridge
+
+volumes:
+  mysql:
